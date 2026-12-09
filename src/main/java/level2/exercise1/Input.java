@@ -65,4 +65,48 @@ public class Input {
         }
     }
 
+    public static boolean readYesNo(String message) {
+        while (true) {
+            try {
+                System.out.println(message);
+                String value = SCANNER.nextLine();
+                if (value.trim().equalsIgnoreCase("y")) {
+                    return true;
+                } else if (value.trim().equalsIgnoreCase("n")) {
+                    return false;
+                } else throw new InvalidInputException("Invalid input. Please enter 'y' or 'n'.");
+            } catch (InvalidInputException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static String readString(String message) {
+        while (true) {
+            try {
+                System.out.println(message);
+                String value = SCANNER.nextLine();
+                if (!value.trim().equalsIgnoreCase("")) {
+                    return value.trim();
+                } else throw new InvalidInputException("Invalid input. Please enter a valid string.");
+            } catch (InvalidInputException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public static char readChar(String message) {
+        while (true) {
+            try {
+                System.out.println(message);
+                String value = SCANNER.nextLine().trim();
+                if (value.length() == 1) {
+                    return value.charAt(0);
+                } else throw new InvalidInputException("Invalid input. Please enter a valid char.");
+            } catch (InvalidInputException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
 }
