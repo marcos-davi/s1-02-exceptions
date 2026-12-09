@@ -8,57 +8,61 @@ public class Input {
 
     public static byte readByte(String message) {
         while (true) {
-            System.out.println(message);
+            System.out.print(message);
             try {
                 byte value = SCANNER.nextByte();
-                SCANNER.nextLine(); // Limpia el salto de línea pendiente en el buffer
+                SCANNER.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("Format error. Please enter a valid byte (-128 to 127).");
-                SCANNER.nextLine(); // Descarta la entrada incorrecta para evitar bucle infinito
+                SCANNER.nextLine();
+                System.out.println("Invalid format. Please enter a valid byte.");
             }
+
         }
+
     }
 
     public static int readInt(String message) {
         while (true) {
-            System.out.println(message);
             try {
+                System.out.println(message);
                 int value = SCANNER.nextInt();
                 SCANNER.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("Format error. Please enter a valid int.");
                 SCANNER.nextLine();
+                System.out.println("Invalid format. Please enter a valid integer.");
             }
         }
     }
 
     public static float readFloat(String message) {
         while (true) {
-            System.out.println(message);
             try {
+                System.out.println(message);
                 float value = SCANNER.nextFloat();
                 SCANNER.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("Format error. Please enter a valid float.");
                 SCANNER.nextLine();
+                System.out.println("Invalid format. Please enter a valid float.");
             }
+
         }
     }
 
     public static double readDouble(String message) {
         while (true) {
-            System.out.println(message);
             try {
+                System.out.println(message);
                 double value = SCANNER.nextDouble();
                 SCANNER.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("Format error. Please enter a valid double.");
                 SCANNER.nextLine();
+                System.out.println("Invalid format. Please enter a valid double.");
             }
         }
     }
+
 }
