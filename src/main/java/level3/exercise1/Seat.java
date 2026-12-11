@@ -39,7 +39,9 @@ public class Seat {
 
     @Override
     public String toString() {
-        return "Row: " + row + ", Seat: " + seat + ", Person Name: " + personName;
+        return "Row: " + row +
+               ", Seat: " + seat +
+               ", Person Name: " + personName;
     }
 
 }
