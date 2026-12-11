@@ -23,18 +23,18 @@ public class ReservationService {
         validatePersonName(personName);
         String cleanName = personName.trim();
         Seat seatToReserve = new Seat(row, seat, cleanName);
-        if(seats.contains(seatToReserve)) {
+        if (seats.contains(seatToReserve)) {
             throw new SeatAlreadyTakenException("This seat is already reserved.");
         }
-            seats.add(seatToReserve);
-        }
+        seats.add(seatToReserve);
+    }
 
     public void cancelSeat(int row, int seat) {
         validateSeatPosition(row, seat);
         Seat seatToCancel = new Seat(row, seat, "");
         boolean removed = seats.remove(seatToCancel);
-        if(!removed){
-            throw new SeatAlreadyTakenException("This seat is already empty.");
+        if (!removed) {
+            throw new SeatAlreadyEmptyException("This seat is already empty.");
         }
     }
 
@@ -42,18 +42,25 @@ public class ReservationService {
         validatePersonName(personName);
         String cleanName = personName.trim();
         boolean removed = seats.removeIf(seat -> seat.getPersonName().equalsIgnoreCase(cleanName));
-        if(!removed){
-            throw new SeatAlreadyEmptyException("This person there no any seat.");
+        if (!removed) {
+            throw new SeatAlreadyEmptyException("No reservations found for person: " + cleanName);
         }
     }
 
     public List<Seat> getAllSeats() {
-     return new ArrayList<>(seats);
-     }
+        return new ArrayList<>(seats);
+    }
 
-    public List<Seat> getSeatsByPerson(String name) {
-
-        return List.of();
+    public List<Seat> getSeatsByPerson(String personName) {
+        validatePersonName(personName);
+        String cleanName = personName.trim();
+        List<Seat> personSeats = new ArrayList<>();
+        for (Seat seat : seats) {
+            if (seat.getPersonName().equalsIgnoreCase(cleanName)) {
+                personSeats.add(seat);
+            }
+        }
+        return personSeats;
     }
 
     private void validateSeatPosition(int row, int seat) {
@@ -76,6 +83,5 @@ public class ReservationService {
         }
 
     }
-
 
 }
