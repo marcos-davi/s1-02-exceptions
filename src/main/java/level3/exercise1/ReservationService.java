@@ -40,17 +40,16 @@ public class ReservationService {
 
     public void cancelAllByPerson(String personName) {
         validatePersonName(personName);
-
-        for(Seat seat : seats){
-            seats.removeIf(seats -> seats.getPersonName().equalsIgnoreCase(personName));
+        String cleanName = personName.trim();
+        boolean removed = seats.removeIf(seat -> seat.getPersonName().equalsIgnoreCase(cleanName));
+        if(!removed){
+            throw new SeatAlreadyEmptyException("This person there no any seat.");
         }
-
     }
 
     public List<Seat> getAllSeats() {
-
-        return List.of();
-    }
+     return new ArrayList<>(seats);
+     }
 
     public List<Seat> getSeatsByPerson(String name) {
 
