@@ -18,6 +18,45 @@ public class ReservationService {
     }
 
 
+    public void reserveSeat(int row, int seat, String personName) {
+        validateSeatPosition(row, seat);
+        validatePersonName(personName);
+        String cleanName = personName.trim();
+        Seat seatToReserve = new Seat(row, seat, cleanName);
+        if(seats.contains(seatToReserve)) {
+            throw new SeatAlreadyTakenException("This seat is already reserved.");
+        }
+            seats.add(seatToReserve);
+        }
+
+    public void cancelSeat(int row, int seat) {
+        validateSeatPosition(row, seat);
+        Seat seatToCancel = new Seat(row, seat, "");
+        boolean removed = seats.remove(seatToCancel);
+        if(!removed){
+            throw new SeatAlreadyTakenException("This seat is already empty.");
+        }
+    }
+
+    public void cancelAllByPerson(String personName) {
+        validatePersonName(personName);
+
+        for(Seat seat : seats){
+            seats.removeIf(seats -> seats.getPersonName().equalsIgnoreCase(personName));
+        }
+
+    }
+
+    public List<Seat> getAllSeats() {
+
+        return List.of();
+    }
+
+    public List<Seat> getSeatsByPerson(String name) {
+
+        return List.of();
+    }
+
     private void validateSeatPosition(int row, int seat) {
         if (row < 1 || row > totalRows || seat < 1 || seat > seatsPerRow) {
             throw new InvalidSeatException(
@@ -36,25 +75,6 @@ public class ReservationService {
                 throw new InvalidPersonNameException("Person name must not contain numbers.");
             }
         }
-    }
-
-    public void reserveSeat(int row, int seat, String name) {
-
-    }
-
-    public void cancelSeat(int row, int seat) {
-
-    }
-
-    public void cancelAllByPerson(String name) {
-
-    }
-
-    private void getAllSeats() {
-
-    }
-
-    private void getSeatsByPerson(String name) {
 
     }
 
