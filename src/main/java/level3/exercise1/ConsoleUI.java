@@ -42,15 +42,15 @@ public class ConsoleUI {
     }
 
     private void handleCancelSeat() {
-        int row = readInt("Enter the row.", " row number ");
-        int seat = readInt("Enter the seat.", " seat number ");
+        int row = readInt("Enter the row.", " row number");
+        int seat = readInt("Enter the seat.", " seat number");
         reservationService.cancelSeat(row, seat);
         System.out.println("Seat reservation cancelled successfully.");
     }
 
     private void handleReserveSeat() {
-        int row = readInt("Enter the row.", " row number ");
-        int seat = readInt("Enter the seat.", " seat number ");
+        int row = readInt("Enter the row.", " row number");
+        int seat = readInt("Enter the seat.", " seat number");
         String personName = readString("Enter the person's name.");
         reservationService.reserveSeat(row, seat, personName);
         System.out.println("Seat reserved successfully.");
@@ -81,7 +81,7 @@ public class ConsoleUI {
 
     private void initializeCinema() {
         while (true) {
-            int totalRows = readInt("Enter the total number of row.", "row number");
+            int totalRows = readInt("Enter the total number of rows.", "row number");
             int seatsPerRow = readInt("Enter the number of seats per row", "seat number");
             try {
                 this.reservationService = new ReservationService(totalRows, seatsPerRow);
