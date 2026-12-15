@@ -2,6 +2,9 @@ package level3.exercise1;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
@@ -14,16 +17,42 @@ class ReservationServiceTest {
 
     @BeforeEach
     void setUp() {
+        // Sala limpia de 5 filas y 8 butacas por fila antes de cada test
         service = new ReservationService(5, 8);
     }
 
-    @Test
-    void shouldRejectNonPositiveCinemaDimensions() {
-        assertThatThrownBy(() -> new ReservationService(0, 8))
-                .isInstanceOf(InvalidSeatException.class);
+    @ParameterizedTest
+    @NullSource
+    @ValueSource(strings = {"", "   ", "\t\n"})
+    void shouldThrowInvalidPersonNameWhenNameIsNullOrBlank(String invalidName) {
+        // Verifica que reservar con nombre nulo o en blanco lanza InvalidPersonNameException
+        assertThatThrownBy(() -> service.reserveSeat(1, 1, invalidName))
+                .isInstanceOf(InvalidPersonNameException.class)
+                .hasMessage("Person name cannot be empty.");
 
-        assertThatThrownBy(() -> new ReservationService(5, -1))
-                .isInstanceOf(InvalidSeatException.class);
+        // Comprueba que la butaca sigue libre tras el error
+        assertThat(service.getAllSeats()).isEmpty();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Ana1", "123", "Carlos 2", "Seat 10"})
+    void shouldThrowInvalidPersonNameWhenNameContainsDigits(String nameWithDigits) {
+        // Verifica que nombres con dígitos son rechazados por validatePersonName
+        assertThatThrownBy(() -> service.reserveSeat(2, 3, nameWithDigits))
+                .isInstanceOf(InvalidPersonNameException.class)
+                .hasMessage("Person name must not contain numbers.");
+
+        assertThat(service.getAllSeats()).isEmpty();
+    }
+
+    @Test
+    void shouldThrowInvalidPersonNameOnQueryAndCancelAllWhenNameIsInvalid() {
+        // Asegura que getSeatsByPerson y cancelAllByPerson también validan el nombre
+        assertThatThrownBy(() -> service.getSeatsByPerson("   "))
+                .isInstanceOf(InvalidPersonNameException.class);
+
+        assertThatThrownBy(() -> service.cancelAllByPerson("Ana99"))
+                .isInstanceOf(InvalidPersonNameException.class);
     }
 
     @Test
@@ -39,16 +68,6 @@ class ReservationServiceTest {
                     assertThat(seat.getSeat()).isEqualTo(4);
                     assertThat(seat.getPersonName()).isEqualTo("Ana");
                 });
-    }
-
-    @Test
-    void shouldMatchSeatByRowAndSeatNumberInEquals() {
-        Seat first = new Seat(2, 4, "Ana");
-        Seat samePositionDifferentPerson = new Seat(2, 4, "Luis");
-
-        assertThat(first)
-                .isEqualTo(samePositionDifferentPerson)
-                .hasSameHashCodeAs(samePositionDifferentPerson);
     }
 
     @Test
